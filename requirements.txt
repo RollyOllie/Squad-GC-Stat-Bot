@@ -1,0 +1,7 @@
+discord.py
+aiohttp
+aiohttp-client-cache
+aiomysql
+mysql-connector-python
+requests
+tenacity
