@@ -1,6 +1,6 @@
 import json
 from config import *
-from .stats import *
+from .user_stats import *
 
 NO_DATA_TEXT = "No data for this period."
 
@@ -202,6 +202,11 @@ async def generate_leaderboard_embed(time_range='daily'):
                                 SELECT victim FROM DBLog_Deaths
                                 WHERE time >= %s
                             ) t
+                        ),
+                        discord_link_stats AS (
+                            SELECT
+                                COUNT(*) as disc_links
+                            FROM squadjs.discord_link
                         )
                         SELECT
                             JSON_OBJECT(
@@ -285,6 +290,12 @@ async def generate_leaderboard_embed(time_range='daily'):
                                         'tot_players', tot_players
                                     )
                                     FROM player_stats
+                                ),
+                                'discord_link_stats', (
+                                    SELECT JSON_OBJECT(
+                                        'disc_links', disc_links
+                                    )
+                                    FROM discord_link_stats
                                 )
                             ) as stats
                         """, tuple([start_time] * 14))

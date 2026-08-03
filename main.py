@@ -3,7 +3,7 @@ from datetime import time, timedelta, timezone
 import asyncio
 
 from config import *
-from Commands import stats, daily_stats
+from Commands import leaderboards, user_stats
 from discord.ext import tasks
 
 bot = commands.Bot(command_prefix="!", intents=discord.Intents.all())
@@ -20,12 +20,12 @@ utc_tz = timezone(timedelta(hours=0))
 
 @tasks.loop(time=time(hour=LEADERBORD_TIME, minute=0, second=0, tzinfo=utc_tz))
 async def daily_leaderboard_task():
-    await daily_stats.leaderboards(bot, OVERALL_CHANNEL_ID, MONTHLY_CHANNEL_ID, DAILY_CHANNEL_ID)
+    await leaderboards.leaderboards(bot, OVERALL_CHANNEL_ID, MONTHLY_CHANNEL_ID, DAILY_CHANNEL_ID)
 
 async def load():
     # Loads /Commands files
     try:
-        daily_stats.setup(bot)
+        leaderboards.setup(bot)
         if not daily_leaderboard_task.is_running():
             daily_leaderboard_task.start()
     except Exception as e:

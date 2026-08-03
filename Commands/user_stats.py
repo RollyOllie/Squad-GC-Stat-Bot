@@ -43,7 +43,7 @@ async def insert_discord_link(discord_id, steam64_id):
 
 def get_steam_avatar_url(steam_id, interaction):
     try:
-        url = f"http://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?key={STEAM_API_KEY}&steamids={steam_id}"
+        url = f"https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?key={STEAM_API_KEY}&steamids={steam_id}"
         response = requests.get(url)
         data = response.json()
         if data["response"]["players"]:
@@ -78,7 +78,7 @@ async def get_battlemetrics_username(steam_id: str, session: aiohttp.ClientSessi
     }
     bm_search_url = f"https://api.battlemetrics.com/players?filter[search]={steam_id}"
     steam_search_url = (
-        f"http://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/"
+        f"https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/"
         f"?key={STEAM_API_KEY}&steamids={steam_id}"
     )
 
@@ -178,7 +178,7 @@ def convert_to_steam64(input_id: str):
             if not STEAM_API_KEY:
                 return None, "API key is required to resolve custom URLs."
             response = requests.get(
-                f'http://api.steampowered.com/ISteamUser/ResolveVanityURL/v0001/',
+                f'https://api.steampowered.com/ISteamUser/ResolveVanityURL/v0001/',
                 params={'key': STEAM_API_KEY, 'vanityurl': identifier}
             )
             if response.ok:
@@ -290,7 +290,7 @@ async def stats_embed(interaction: discord.Interaction, player_data, steam_id, d
             if isinstance(result, Exception):
                 continue
             sid, username = result
-            usernames[sid] = usernameandle_steam_id
+            usernames[sid] = username
 
     embed = discord.Embed(
         title=f"{_display_name(steam_id)}",
@@ -731,9 +731,6 @@ async def player_stats(
 
         embed = await stats_embed(interaction, player_stats_inner, steam_id, default_title)
         await interaction.followup.send(embed=embed)
-
-    # except Exception as err:
-    #     await interaction.followup.send(f"Error occurred: {err}", ephemeral=True)
 
 
 @app_commands.command(name="link-steam", description="Link /stats to Steam ID, copy and paste steam profile URL in!")
