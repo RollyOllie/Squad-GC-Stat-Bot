@@ -33,7 +33,7 @@ HOST = '192.168.1.1'
 USER = 'mysqlusername'
 PASSWORD = 'password123'
 DB = 'squadjs'
-PORT = '3306'
+PORT = 3306
 
 # DB Connection made here to reduce number of connections 
 async def get_database_connection():
